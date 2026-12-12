@@ -107,11 +107,6 @@ Paytm would sell through its licensed insurance broking arm. A partner insurer i
 - A fuller reviewer desk with requests for more evidence.
 - Claim tracking in the app.
 
-## Team
-
-| Name | Role |
-|---|---|
-| *(add)* | *(add)* |
 
 ## Disclaimer
 
