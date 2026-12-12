@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizKavach — Add Purchase Bill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dd8111dffc67dd80===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#002E6E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#001943',
+        'accent-cyan': '#00B9F1',
+        'on-accent-cyan': '#001E2B',
+        'secondary': '#006687',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E1F3FF',
+        'on-secondary-container': '#001E2B',
+        'surface': '#F4F7FB',
+        'on-surface': '#181C1F',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#181C1F',
+        'surface-container': '#EEF1F5',
+        'on-surface-container': '#2D3134',
+        'surface-variant': '#E0E3E7',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#C3C7CB',
+        'brand-success': '#2E9E5B',
+        'success-container': '#E6F6EC',
+        'on-success-container': '#00391A',
+        'brand-warning': '#E6A100',
+        'warning-container': '#FFF4DC',
+        'on-warning-container': '#432C00',
+        'brand-error': '#D64545',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'rupee': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'rupee-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'rupee-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'screen-title': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'screen-title-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-devanagari': ['16px', { lineHeight: '25px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col">
+    <!-- Paytm-style Navy App Bar -->
+    <header class="sticky top-0 z-20 bg-primary text-on-primary px-page-margin py-gutter-sm flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs min-w-0">
+          <a href="../stock-proof/StockProof.html" aria-label="Back to Stock Proof" class="inline-flex items-center justify-center w-12 h-12 rounded-full hover:bg-secondary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-screen-title-mobile text-on-primary">Add Purchase Bill</h1>
+        </div>
+        <span role="status" class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">science</span>
+          <span>Demo data</span>
+        </span>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs">
+        <span class="font-label text-label-sm text-primary-container">Scan wholesale GST bill</span>
+        <div class="inline-flex rounded-full bg-surface-card p-0.5" role="group" aria-label="Language switch">
+          <button type="button" class="px-gutter-sm py-0.5 rounded-full font-body text-label-sm text-on-surface-variant">हिंदी</button>
+          <button type="button" class="px-gutter-sm py-0.5 rounded-full font-body text-label-sm text-on-surface-variant">मराठी</button>
+          <button type="button" class="px-gutter-sm py-0.5 rounded-full bg-accent-cyan text-on-accent-cyan font-label text-label-sm">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+      <!-- State Switcher -->
+      <div class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Bill scan states">
+        <button type="button" onclick="setBillState(&#39;scan&#39;)" id="tab-scan" class="min-h-[40px] px-gutter-md rounded-full bg-surface-card shadow-sm font-label text-label-sm text-on-surface">1. Camera</button>
+        <button type="button" onclick="setBillState(&#39;loading&#39;)" id="tab-loading" class="min-h-[40px] px-gutter-md rounded-full bg-surface-card shadow-sm font-label text-label-sm text-on-surface">2. Reading</button>
+        <button type="button" onclick="setBillState(&#39;review&#39;)" id="tab-review" class="min-h-[40px] px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-sm">3. Extracted</button>
+        <button type="button" onclick="setBillState(&#39;error&#39;)" id="tab-error" class="min-h-[40px] px-gutter-md rounded-full bg-surface-card shadow-sm font-label text-label-sm text-on-surface">4. OCR Error</button>
+      </div>
+
+      <!-- STATE 1: Camera -->
+      <section id="state-scan" hidden class="flex flex-col gap-gutter-md">
+        <div class="relative rounded-md overflow-hidden border-2 border-dashed border-accent-cyan bg-on-surface p-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0vyDfLTcTArNykcfQasd3BVzVE5SK9EjGS7QxxW1DSMbmBm9oMldECI6oAk4CgI8aiFlbLFoMJgjq8ctHI_QZXsLpOkDUcbndkzlI_x_p4p3mm35xMOoz2LY__L6AbibyNoT-w549VeC8yxedLlKaKZw22hZHhvjEUavjUL6hnC2dX9qk7TrKyvTOuPo0xux-Eati2iBTKSVR5fOk9BTw-7HBf8DEMpE0qagwAzoBmBh1NVWxmv53IDI5I40" alt="Wholesale purchase bill inside scanning frame" class="w-full h-64 object-cover rounded-sm opacity-90" data-stitch-original-src="dcf3775511f5726c===../../images/purchase_bill_sample.jpg">
+          <div class="mt-gutter-sm flex items-center justify-center gap-gutter-xs text-surface-card font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px] text-accent-cyan" aria-hidden="true">center_focus_strong</span>
+            <span>Align bill edges inside frame</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-card rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">Tips for a clear photo</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Keep the bill flat in good light with vendor name, invoice number, and total visible.</p>
+          <button type="button" onclick="setBillState(&#39;review&#39;)" class="mt-gutter-xs w-full min-h-[48px] rounded-md bg-accent-cyan text-on-accent-cyan font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+            <span>Capture &amp; Read Bill</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STATE 2: Loading -->
+      <section id="state-loading" hidden class="bg-surface-card rounded-md p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[40px] text-primary animate-spin" aria-hidden="true">progress_activity</span>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface">Reading purchase bill...</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Extracting items and checking for duplicate invoices.</p>
+        </div>
+      </section>
+
+      <!-- STATE 3: OCR Error -->
+      <section id="state-error" hidden class="flex flex-col gap-gutter-md">
+        <div role="alert" class="flex items-start gap-gutter-sm p-gutter-lg rounded-md bg-error-container text-on-error-container">
+          <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error_outline</span>
+          <div>
+            <p class="font-label text-label-lg">Bill could not be read (try better light)</p>
+            <p class="font-body text-label-sm mt-gutter-xs">No internet? You can enter the bill details manually below.</p>
+          </div>
+        </div>
+        <div class="flex gap-gutter-sm">
+          <button type="button" onclick="setBillState(&#39;scan&#39;)" class="flex-1 min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-sm">Retry Camera</button>
+          <button type="button" onclick="setBillState(&#39;review&#39;)" class="flex-1 min-h-[48px] rounded-md bg-surface-card shadow-sm text-primary font-label text-label-sm">Manual Entry</button>
+        </div>
+      </section>
+
+      <!-- STATE 4: Extracted Review -->
+      <section id="state-review" class="flex flex-col gap-gutter-md">
+        <!-- Duplicate Invoice Warning -->
+        <div role="alert" class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-warning-container text-on-warning-container">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">content_copy</span>
+          <p class="font-body text-label-sm">
+            Possible duplicate: Invoice #INV-4092 from Sharma Wholesale (04 Dec) is already in your ledger.
+          </p>
+        </div>
+
+        <!-- Bill Header Fields -->
+        <article class="bg-surface-card rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface">Bill Details</h2>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">AI extracted · Edit</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Vendor</span>
+              <input type="text" value="Sharma Wholesale Traders" class="min-h-[48px] rounded-sm border border-outline-variant bg-surface px-gutter-md font-body text-body-md text-on-surface">
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">Invoice No.</span>
+                <input type="text" value="INV-4092" class="min-h-[48px] rounded-sm border border-outline-variant bg-surface px-gutter-md font-body text-body-md text-on-surface tabular-nums">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">Date</span>
+                <input type="text" value="04 Dec 2026" class="min-h-[48px] rounded-sm border border-outline-variant bg-surface px-gutter-md font-body text-body-md text-on-surface tabular-nums">
+              </label>
+            </div>
+          </div>
+
+          <!-- Line Items -->
+          <div class="divide-y divide-surface-container pt-gutter-xs">
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex-1 min-w-0">
+                <input type="text" value="Fortune Sunflower Oil (15L Tin)" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface font-medium focus:ring-0">
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums">10 × ₹1,950</span>
+              </div>
+              <span class="font-rupee text-label-lg text-on-surface tabular-nums">₹19,500</span>
+            </div>
+
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex-1 min-w-0">
+                <input type="text" value="Toor Dal Grade-A (50kg Bag)" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface font-medium focus:ring-0">
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 × ₹5,800</span>
+              </div>
+              <span class="font-rupee text-label-lg text-on-surface tabular-nums">₹23,200</span>
+            </div>
+
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex-1 min-w-0">
+                <input type="text" value="Parle-G &amp; Assorted Biscuits" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface font-medium focus:ring-0">
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums">12 boxes × ₹450</span>
+              </div>
+              <span class="font-rupee text-label-lg text-on-surface tabular-nums">₹5,400</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-surface-container flex items-center justify-between">
+            <span class="font-headline text-headline-md text-on-surface">Total</span>
+            <span class="font-rupee text-rupee-lg-mobile text-primary tabular-nums">₹48,100</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="sticky bottom-0 bg-surface-card border-t border-outline-variant p-page-margin">
+      <a href="../stock-proof/StockProof.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span>Looks right: add to stock ledger</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setBillState(state) {
+      ['scan', 'loading', 'review', 'error'].forEach(s => {
+        document.getElementById('state-' + s).hidden = (s !== state);
+        const tab = document.getElementById('tab-' + s);
+        if (s === state) {
+          tab.className = 'min-h-[40px] px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-sm';
+        } else {
+          tab.className = 'min-h-[40px] px-gutter-md rounded-full bg-surface-card shadow-sm font-label text-label-sm text-on-surface';
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

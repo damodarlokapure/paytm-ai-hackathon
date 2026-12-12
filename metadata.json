@@ -1,0 +1,6 @@
+{
+  "name": "BizKavach",
+  "description": "Har Dukaan Ki Digital Suraksha — Merchant stock proof, cover guidance, and claim preparation workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

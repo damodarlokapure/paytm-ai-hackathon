@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="hi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizKavach — Welcome &amp; Language Selection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dd8111dffc67dd80===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#002E6E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#001943',
+        'accent-cyan': '#00B9F1',
+        'on-accent-cyan': '#001E2B',
+        'secondary': '#006687',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E1F3FF',
+        'on-secondary-container': '#001E2B',
+        'surface': '#F4F7FB',
+        'on-surface': '#181C1F',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#181C1F',
+        'surface-container': '#EEF1F5',
+        'on-surface-container': '#2D3134',
+        'surface-variant': '#E0E3E7',
+        'on-surface-variant': '#43474B',
+        'outline': '#74777B',
+        'outline-variant': '#C3C7CB',
+        'brand-success': '#2E9E5B',
+        'success-container': '#E6F6EC',
+        'on-success-container': '#00391A',
+        'brand-warning': '#E6A100',
+        'warning-container': '#FFF4DC',
+        'on-warning-container': '#432C00',
+        'brand-error': '#D64545',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'rupee': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'rupee-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'rupee-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'screen-title': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'screen-title-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-devanagari': ['16px', { lineHeight: '25px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col justify-between">
+    <!-- Paytm-style Navy Top Band -->
+    <div class="bg-primary text-on-primary px-page-margin pt-gutter-lg pb-12 rounded-b-xl">
+      <header class="flex items-center justify-between gap-gutter-sm mb-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-surface-card flex items-center justify-center shrink-0">
+            <svg width="24" height="24" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M22 4L7 10.5V21C7 30.8 13.4 39.7 22 42C30.6 39.7 37 30.8 37 21V10.5L22 4Z" fill="#002E6E" stroke="#00B9F1" stroke-width="3"></path>
+              <path d="M15 20.5H29V29.5C29 30.6 28.1 31.5 27 31.5H17C15.9 31.5 15 30.6 15 29.5V20.5Z" fill="#FFFFFF"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="font-headline text-headline-md text-on-primary block leading-tight">BizKavach</span>
+            <span class="font-label text-label-sm text-accent-cyan">Har Dukaan Ki Digital Suraksha</span>
+          </div>
+        </div>
+        <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">science</span>
+          <span>Demo data</span>
+        </span>
+      </header>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 id="welcome-heading" class="font-body text-screen-title-mobile text-on-primary text-balance">
+          अपनी दुकान को सुरक्षित करें
+        </h1>
+        <p id="welcome-sub" class="font-body text-body-md text-primary-container text-pretty">
+          स्टॉक का हिसाब, बिलों की सुरक्षा और आसान क्लेम सहायता।
+        </p>
+      </div>
+    </div>
+
+    <!-- Overlapping White Language Card -->
+    <main class="flex-1 px-page-margin -mt-6 flex flex-col gap-gutter-lg">
+      <section aria-labelledby="lang-label" class="bg-surface-card rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">translate</span>
+          <h2 id="lang-label" class="font-headline text-headline-md text-on-surface">भाषा चुनें / Choose Language</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Language selection">
+          <button type="button" data-lang="hi" onclick="selectLang(&#39;hi&#39;)" class="lang-btn min-h-[52px] px-gutter-lg rounded-md bg-primary-container text-on-primary-container flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-body text-body-lg">हिंदी</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Hindi</span>
+            </div>
+            <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          </button>
+
+          <button type="button" data-lang="mr" onclick="selectLang(&#39;mr&#39;)" class="lang-btn min-h-[52px] px-gutter-lg rounded-md bg-surface text-on-surface flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-body text-body-lg">मराठी</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Marathi</span>
+            </div>
+            <span class="material-symbols-outlined text-outline text-[22px]">radio_button_unchecked</span>
+          </button>
+
+          <button type="button" data-lang="en" onclick="selectLang(&#39;en&#39;)" class="lang-btn min-h-[52px] px-gutter-lg rounded-md bg-surface text-on-surface flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-headline text-body-lg">English</span>
+              <span class="font-label text-label-sm text-on-surface-variant">अंग्रेज़ी</span>
+            </div>
+            <span class="material-symbols-outlined text-outline text-[22px]">radio_button_unchecked</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Primary CTA -->
+    <footer class="px-page-margin py-gutter-lg flex flex-col gap-gutter-sm">
+      <a href="../merchant-home/MerchantHome.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95">
+        <span id="start-btn-text" data-design-text-token="label-lg">शुरू करें / Start</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <p class="font-body text-label-sm text-on-surface-variant text-center">
+        Merchant Ecosystem Concept · Indicative guidance only
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const copy = {
+      hi: {
+        heading: 'अपनी दुकान को सुरक्षित करें',
+        sub: 'स्टॉक का हिसाब, बिलों की सुरक्षा और आसान क्लेम सहायता।',
+        start: 'शुरू करें / Start'
+      },
+      mr: {
+        heading: 'तुमचे दुकान सुरक्षित करा',
+        sub: 'स्टॉकची नोंद, बिलांचा पुरावा आणि सोपी विमा मदत.',
+        start: 'सुरू करा / Start'
+      },
+      en: {
+        heading: 'Protect your shop with confidence',
+        sub: 'Track stock value, save purchase bills, and prepare clear claims.',
+        start: 'Start'
+      }
+    };
+
+    function selectLang(code) {
+      document.getElementById('welcome-heading').textContent = copy[code].heading;
+      document.getElementById('welcome-sub').textContent = copy[code].sub;
+      document.getElementById('start-btn-text').textContent = copy[code].start;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === code;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (active) {
+          btn.className = 'lang-btn min-h-[52px] px-gutter-lg rounded-md bg-primary-container text-on-primary-container flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change';
+          icon.textContent = 'check_circle';
+          icon.className = 'material-symbols-outlined text-primary text-[22px]';
+          icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.className = 'lang-btn min-h-[52px] px-gutter-lg rounded-md bg-surface text-on-surface flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container';
+          icon.textContent = 'radio_button_unchecked';
+          icon.className = 'material-symbols-outlined text-outline text-[22px]';
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+    }
+  </script>
+
+
+</body></html>
